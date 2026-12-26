@@ -78,29 +78,23 @@ npm run preview
 
 ## Воспроизводимые шаги публикации
 
-### Вариант 1: GitHub Pages (настроено через GitHub Actions)
+### Вариант 1: Vercel / Netlify / Cloudflare Pages (рекомендуется)
 
-В репозитории уже добавлен workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml):
-
-1. Создайте публичный репозиторий на GitHub и отправьте код в ветку `main`:
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial commit: buyer cabinet prototype"
-   git branch -M main
-   git remote add origin https://github.com/<username>/<repo>.git
-   git push -u origin main
-   ```
-2. В настройках репозитория откройте **Settings → Pages → Build and deployment → Source** и выберите **GitHub Actions**.
-3. После завершения workflow `Deploy to GitHub Pages` приложение откроется по прямой HTTPS-ссылке `https://<username>.github.io/<repo>/` без входа в аккаунт.
-
-### Вариант 2: Vercel / Netlify / Cloudflare Pages
-
-1. Подключите GitHub-репозиторий в панели хостинга.
-2. Укажите параметры сборки:
+1. Отправьте исходный код в репозиторий GitHub (`main`).
+2. Подключите репозиторий в панели выбранного хостинга.
+3. Укажите параметры сборки:
    - **Build command:** `npm run build`
    - **Output directory:** `dist`
-3. После деплоя сайт сразу доступен по публичной HTTPS-ссылке.
+4. После деплоя приложение сразу открывается по прямой HTTPS-ссылке без входа в аккаунт.
+
+### Вариант 2: Любой статический хостинг / GitHub Pages
+
+1. Выполните сборку локально:
+   ```bash
+   npm install
+   npm run build
+   ```
+2. Опубликуйте содержимое папки `dist/` на выбранном статическом хостинге (в `vite.config.ts` задан `base: './'`, поэтому приложение и скачивание `materials/invoice-demo.pdf` работают как в корне домена, так и в подкаталоге).
 
 ---
 
